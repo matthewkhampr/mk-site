@@ -13,11 +13,11 @@
     --target-start: #ce8798;
 
     /* END THEME */
-    --bg-end: #171717;
-    --text-end: #6e6e6e;
-    --accent-end: #7091aa;
-    --card-end: #353535;
-    --target-end: #c6c6c6;
+    --bg-end: #262e1f;
+    --text-end: #acb08c;
+    --accent-end: #9ca557;
+    --card-end: #22291c;
+    --target-end: #8e9360;
 
     /* COLOR INTERPOLATION */
     --bg-color: color-mix(in srgb,

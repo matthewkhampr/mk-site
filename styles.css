@@ -246,6 +246,7 @@ header {
         width:100vw;
         height: 60vh;
 
+        top: 25vh;
         margin: 0;
 
         color: var(--accent-color);

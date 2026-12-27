@@ -90,15 +90,3 @@ cards.forEach(card => {
         baseRect = null;
     });
 });
-async function loadSVG() {
-    const response = await fetch('./heythere.svg');
-    const container = document.querySelector('#hero-svg');
-
-    container.innerHTML = await response.text();
-
-    const svg = container.querySelector('svg');
-
-    svg.setAttribute('preserveAspectRatio', 'none');
-    svg.setAttribute('width', '100%');
-    svg.setAttribute('height', '100%');
-}

@@ -5,19 +5,20 @@
 :root {
     --theme-progress: 0%;
 
-    /* START THEME */
+/* START THEME */
     --bg-start: #689c8f;
     --text-start: #ffffff;
     --accent-start: #976370;
     --card-start: #8c5a64;
     --target-start: #ce8798;
 
-    /* END THEME */
-    --bg-end: #262e1f;
-    --text-end: #acb08c;
-    --accent-end: #9ca557;
-    --card-end: #22291c;
-    --target-end: #8e9360;
+/* END THEME */
+--bg-end: #201D1F;
+--text-end: #C2BABC;
+--accent-end: #A2959B;
+--card-end: #393336;
+--target-end: #CBBEC4;
+
 
     /* COLOR INTERPOLATION */
     --bg-color: color-mix(in srgb,
@@ -364,7 +365,7 @@ header {
     padding: 1vw 3vw;
 
     background-color: var(--card-color);
-    color: var(--text-color);
+    color: var(--accent-color);
     min-height:0;
     h3 {
         text-align: center;
@@ -376,11 +377,11 @@ header {
         .ans {
             position: absolute;
             left: 50%;
-            color: var(--accent-color);
+            color: var(--text-color);
             transform: translateX(-50%);
         };
         .exp1, .exp2, .exp3, .exp4, .exp5, .exp6 {
-            color: var(--target-color);
+            color: var(--text-color);
         }
     }
     
@@ -411,7 +412,6 @@ header {
         font-weight: 400;
         transition: opacity 0.5s ease, visibility 0.5s ease;
         background-color: rgb(10,10,10,0.5);
-        color: rgb(210,210,255);
         border: 2px solid rgb(30,30,30);
         border-radius: 20px;
         padding: 10px;
@@ -467,33 +467,5 @@ header {
             line-height: 1.4;
             margin: 4px 0;
         }
-    }
-}
-.screensaver {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-width: 0;
-    left:50%;
-    transform: translateX(-50%);
-    perspective: 700px;
-    color: var(--text-color)
-}
-
-.spinning-text {
-    width: max-content;
-    font-size: 2vw;
-    font-weight: 900;
-    transform-origin: center center;
-    animation: spin 2.5s linear infinite;
-}
-
-@keyframes spin {
-    from {
-        transform: rotateY(0deg);
-    }
-    to {
-        transform: rotateY(360deg);
     }
 }

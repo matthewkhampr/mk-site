@@ -1,11 +1,17 @@
 function updateMultiplier(selector, property) {
-    let a = document.querySelector(selector);
-    let multiplier = (document.documentElement.clientWidth - 20) / a.offsetWidth;
-    document.documentElement.style.setProperty(property, multiplier);
-    a.style.visibility = 'visible';
+    const element = document.querySelector(selector);
+
+    if (!element || !element.offsetWidth) return;
+
+    const multiplier =
+        (document.documentElement.clientWidth - 20)
+        / element.offsetWidth;
+
+    document.documentElement.style.setProperty(
+        property, multiplier
+    );
 }
 function updateAllMultipliers() {
-    updateMultiplier('h1', '--h1-multiplier');
     updateMultiplier('.hero p', '--p-multiplier');
     updateMultiplier('.about h2', '--h2-multiplier');
 }
@@ -13,37 +19,6 @@ function updateAllMultipliers() {
 updateAllMultipliers();
 
 window.addEventListener('resize', updateAllMultipliers);
-function updateInversion() {
-    let letter = document.querySelector('#invert-end');
-    let inversion = document.querySelector('.inversion');
-    let h1 = letter.closest('h1');
-
-    let style = getComputedStyle(h1);
-
-    let canvas = document.createElement('canvas');
-    let ctx = canvas.getContext('2d');
-
-    ctx.font = `${style.fontStyle} ${style.fontVariant} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    ctx.textAlign = 'left';
-
-    let metrics = ctx.measureText(letter.textContent);
-
-    let scaleX = parseFloat(
-        getComputedStyle(document.documentElement)
-            .getPropertyValue('--h1-multiplier')
-    );
-
-    let rect = letter.getBoundingClientRect();
-    let inversionLeft = inversion.getBoundingClientRect().left;
-
-    let glyphLeft = rect.left - metrics.actualBoundingBoxLeft * scaleX;
-
-    inversion.style.width = `${glyphLeft - inversionLeft}px`;
-}
-document.fonts.ready.then(updateInversion);
-
-updateInversion();
-window.addEventListener('resize', updateInversion);
 
 const root = document.documentElement;
 const themeSection = document.querySelector('.about');
@@ -51,6 +26,7 @@ const themeSection = document.querySelector('.about');
 let themeFrame = false;
 
 function updateScrollTheme() {
+    if (!themeSection) return;
     const rect = themeSection.getBoundingClientRect();
 
     const progress = Math.max(0, Math.min(
@@ -105,3 +81,17 @@ cards.forEach(card => {
         baseRect = null;
     });
 });
+for (let i = 1; i <= 6; i++) {
+    const exp = document.querySelector(`.exp${i}`);
+    const expt = document.querySelector(`.expt${i}`);
+
+    if (!exp || !expt) continue;
+
+    function followCursor(event) {
+        expt.style.left = `${event.clientX}px`;
+        expt.style.top = `${event.clientY - 10}px`;
+    }
+
+    exp.addEventListener('pointerenter', followCursor);
+    exp.addEventListener('pointermove', followCursor);
+}

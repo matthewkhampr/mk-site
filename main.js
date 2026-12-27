@@ -5,7 +5,6 @@ function updateMultiplier(selector, property) {
     a.style.visibility = 'visible';
 }
 function updateAllMultipliers() {
-    updateMultiplier('h1', '--h1-multiplier');
     updateMultiplier('.hero p', '--p-multiplier');
     updateMultiplier('.about h2', '--h2-multiplier');
 }
@@ -13,32 +12,18 @@ function updateAllMultipliers() {
 updateAllMultipliers();
 
 window.addEventListener('resize', updateAllMultipliers);
+
+
 function updateInversion() {
-    let letter = document.querySelector('#invert-end');
-    let inversion = document.querySelector('.inversion');
-    let h1 = letter.closest('h1');
+    const letter = document.querySelector('#invert-end');
+    const inversion = document.querySelector('.inversion');
 
-    let style = getComputedStyle(h1);
+    if (!letter || !inversion) return;
 
-    let canvas = document.createElement('canvas');
-    let ctx = canvas.getContext('2d');
+    const rect = letter.getBoundingClientRect();
+    const left = inversion.getBoundingClientRect().left;
 
-    ctx.font = `${style.fontStyle} ${style.fontVariant} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    ctx.textAlign = 'left';
-
-    let metrics = ctx.measureText(letter.textContent);
-
-    let scaleX = parseFloat(
-        getComputedStyle(document.documentElement)
-            .getPropertyValue('--h1-multiplier')
-    );
-
-    let rect = letter.getBoundingClientRect();
-    let inversionLeft = inversion.getBoundingClientRect().left;
-
-    let glyphLeft = rect.left - metrics.actualBoundingBoxLeft * scaleX;
-
-    inversion.style.width = `${glyphLeft - inversionLeft}px`;
+    inversion.style.width = `${rect.left - left}px`;
 }
 document.fonts.ready.then(updateInversion);
 
@@ -105,3 +90,15 @@ cards.forEach(card => {
         baseRect = null;
     });
 });
+async function loadSVG() {
+    const response = await fetch('./heythere.svg');
+    const container = document.querySelector('#hero-svg');
+
+    container.innerHTML = await response.text();
+
+    const svg = container.querySelector('svg');
+
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('width', '100%');
+    svg.setAttribute('height', '100%');
+}

@@ -41,6 +41,9 @@
 
     --screen-height: 100dvh;
 }
+.error {
+    visibility: hidden;
+}
 
 
 /* ==============================
@@ -459,7 +462,7 @@ header {
             opacity: 1;
         }
 
-@media (max-width: 768px) {
+@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
     .cards {
         grid-template-columns: 1fr;
         grid-auto-rows: auto;
@@ -468,4 +471,15 @@ header {
         grid-template-rows: auto auto;
     }
     
+}
+@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
+    body {
+        display: none;
+        visibility: hidden;
+    }
+    .error {
+        visibility: visible;
+        font-size: 18px;
+        color: black;
+    }
 }

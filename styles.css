@@ -338,18 +338,6 @@ header {
 
         z-index: 1;
     }
-    #pong {
-        display: block;
-        box-sizing: border-box;
-        width: 96%;
-        height: 100%;
-        min-height: 0;
-        justify-self: center;
-        color: var(--text-color);
-        background-color: var(--bg-color);
-        border: 2px solid var(--accent-color);
-        border-radius: 20px;
-    }
     
 }
 
@@ -416,14 +404,35 @@ header {
     z-index: 10;
     filter: brightness(1.3);
 }
-.expt1, .expt2, .expt3, .expt4, .expt5, .expt6  {
-        position: fixed;
-        top: 0;
-        left: 0;
-        transform: translate(-50%, -100%);
-        pointer-events: none;
-        margin: 0;
-        max-width: 300px;
+.expt1, .expt2, .expt3, .expt4, .expt5, .expt6 {
+    position: fixed;
+    top: 55%;
+    left: 25%;
+
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    z-index: 100;
+
+    opacity: 0;
+    visibility: hidden;
+    transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    left 0.3s ease-out,
+    top 0.1s ease-out;
+
+    margin: 0;
+    padding: 8px 12px;
+    max-width: 300px;
+
+    color: var(--text-color);
+    font-weight: 400;
+
+    background-color: rgba(10, 10, 10, 0.3);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid var(--target-color);
+    border-radius: 20px;
 }
 .cards:has(.exp1:hover) .expt1 {
             visibility: visible;
@@ -455,11 +464,8 @@ header {
         grid-template-columns: 1fr;
         grid-auto-rows: auto;
     }
-    #pong {
-        display: none;
-        visibility: hidden;
-    }
     .about {
         grid-template-rows: auto auto;
     }
+    
 }

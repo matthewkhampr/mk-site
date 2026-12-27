@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "editor": "animator",
+  "text": {
+    "content": "matthewkhampr",
+    "size": 20,
+    "tracking": 0.03,
+    "align": "center",
+    "lineHeight": 1.2,
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "font": {
+    "name": "LEMON MILK Pro Bold",
+    "src": "850.ttf"
+  },
+  "animation": {
+    "id": "rotate",
+    "loopDuration": 2.3,
+    "enabled": true,
+    "parameters": {
+      "mode": "global",
+      "axis": "y",
+      "offset": 30
+    }
+  },
+  "layers": [
+    {
+      "name": "Layer 1",
+      "active": true,
+      "face": {
+        "enabled": true,
+        "colors": [
+          "linear-gradient(135deg, #dfe9f3 0%, #ffffff 100%)"
+        ],
+        "texture": null
+      },
+      "extrude": {
+        "enabled": true,
+        "depth": 0.3,
+        "colors": [
+          "linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)"
+        ],
+        "texture": null
+      },
+      "bevel": {
+        "enabled": false,
+        "thickness": 0,
+        "size": 0
+      },
+      "offset": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    }
+  ],
+  "canvas": {
+    "width": 854,
+    "height": 480,
+    "backgroundColor": "#ffffff00",
+    "backgroundTexture": null
+  },
+  "camera": {
+    "fov": 18,
+    "position": {
+      "x": 0,
+      "y": 0,
+      "z": 600
+    }
+  }
+}

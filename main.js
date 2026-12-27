@@ -1,8 +1,15 @@
 function updateMultiplier(selector, property) {
-    let a = document.querySelector(selector);
-    let multiplier = (document.documentElement.clientWidth - 20) / a.offsetWidth;
-    document.documentElement.style.setProperty(property, multiplier);
-    a.style.visibility = 'visible';
+    const element = document.querySelector(selector);
+
+    if (!element || !element.offsetWidth) return;
+
+    const multiplier =
+        (document.documentElement.clientWidth - 20)
+        / element.offsetWidth;
+
+    document.documentElement.style.setProperty(
+        property, multiplier
+    );
 }
 function updateAllMultipliers() {
     updateMultiplier('.hero p', '--p-multiplier');
@@ -13,29 +20,13 @@ updateAllMultipliers();
 
 window.addEventListener('resize', updateAllMultipliers);
 
-
-function updateInversion() {
-    const letter = document.querySelector('#invert-end');
-    const inversion = document.querySelector('.inversion');
-
-    if (!letter || !inversion) return;
-
-    const rect = letter.getBoundingClientRect();
-    const left = inversion.getBoundingClientRect().left;
-
-    inversion.style.width = `${rect.left - left}px`;
-}
-document.fonts.ready.then(updateInversion);
-
-updateInversion();
-window.addEventListener('resize', updateInversion);
-
 const root = document.documentElement;
 const themeSection = document.querySelector('.about');
 
 let themeFrame = false;
 
 function updateScrollTheme() {
+    if (!themeSection) return;
     const rect = themeSection.getBoundingClientRect();
 
     const progress = Math.max(0, Math.min(

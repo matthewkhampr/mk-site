@@ -40,6 +40,8 @@
     --header-height: clamp(32px, 8dvh, 80px);
 
     --screen-height: 100dvh;
+
+    --font-size: clamp(12px, 2vw, 16px);
 }
 .error {
     visibility: hidden;
@@ -132,7 +134,7 @@ header {
         color: var(--bg-color);
 
         font-family: 'Roboto', sans-serif;
-        font-size: clamp(16px, 2vw, 24px);
+        font-size: clamp(16px, 2vw, 18px);
         font-weight: 900;
         font-style: italic;
 
@@ -318,26 +320,17 @@ header {
 
 
     /* About heading */
-    h2 {
-        width: max-content;
-        justify-self: start;
+    #aboutme {
         position: relative;
+        display:block;
+        width:100vw;
+        height: 15vh;
 
-        top: 50%;
-        left: 50%;
-
+        top: 0;
         margin: 0;
-
-        font-family: 'Roboto', sans-serif;
-        font-size: 10vh;
-        font-weight: 900;
+        margin-top: 1vw;
 
         color: var(--accent-color);
-
-        white-space: nowrap;
-        letter-spacing: 0em;
-
-        transform: translate(-50%, -50%) scaleX(var(--h2-multiplier));
 
         z-index: 1;
     }
@@ -419,8 +412,8 @@ header {
     opacity: 0;
     visibility: hidden;
     transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease,
+    opacity 0.15s ease,
+    visibility 0.15s ease,
     left 0.3s ease-out,
     top 0.1s ease-out;
 
@@ -432,7 +425,7 @@ header {
     font-weight: 400;
 
     background-color: rgba(10, 10, 10, 0.3);
-    backdrop-filter: blur(15px);
+    backdrop-filter: blur(2px);
 
     border: 1px solid var(--target-color);
     border-radius: 20px;

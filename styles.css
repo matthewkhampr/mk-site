@@ -403,10 +403,8 @@ header {
 }
 .expt1, .expt2, .expt3, .expt4, .expt5, .expt6 {
     position: fixed;
-    top: 57%;
-    left: 25%;
-
-    transform: translate(-50%, -100%);
+    top: 0;
+    left: 0;
     pointer-events: none;
     z-index: 100;
 
@@ -415,7 +413,7 @@ header {
     transition:
     opacity 0.15s ease,
     visibility 0.15s ease,
-    left 0.3s ease-out,
+    left 0.1s ease-out,
     top 0.1s ease-out;
 
     margin: 0;
@@ -430,6 +428,8 @@ header {
 
     border: 1px solid var(--target-color);
     border-radius: 20px;
+    text-align:center;
+    transition: opacity 0.15s, visibility 0.15s;
 }
 .expt5{
     top: 65%
@@ -490,3 +490,4 @@ header {
     }
     
 }
+

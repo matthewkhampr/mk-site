@@ -56,28 +56,52 @@ const cards = document.querySelectorAll('.card');
 
 cards.forEach(card => {
     let baseRect;
+    let frame = null;
+    let x, y;
 
     card.addEventListener('pointerenter', () => {
         baseRect = card.getBoundingClientRect();
     });
 
     card.addEventListener('pointermove', event => {
-        const rect = baseRect;
+        if (!baseRect) return;
 
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
+        x = (event.clientX - baseRect.left) / baseRect.width;
+        y = (event.clientY - baseRect.top) / baseRect.height;
 
-        const rotateX = (0.5 - y) * 12;
-        const rotateY = (x - 0.5) * 12;
+        if (frame !== null) return;
 
-        card.style.setProperty('--rotate-x', `${rotateX}deg`);
-        card.style.setProperty('--rotate-y', `${rotateY}deg`);
+        frame = requestAnimationFrame(() => {
+            card.style.setProperty('--rotate-x', `${(0.5 - y) * 12}deg`);
+            card.style.setProperty('--rotate-y', `${(x - 0.5) * 12}deg`);
+
+            frame = null;
+        });
     });
 
     card.addEventListener('pointerleave', () => {
+        if (frame !== null) cancelAnimationFrame(frame);
+
+        frame = null;
+        baseRect = null;
+
         card.style.setProperty('--rotate-x', '0deg');
         card.style.setProperty('--rotate-y', '0deg');
-
-        baseRect = null;
     });
 });
+for (let i = 1; i <= 6; i++) {
+    const exp = document.querySelector(`.exp${i}`);
+    const expt = document.querySelector(`.expt${i}`);
+
+    if (!exp || !expt) continue;
+
+    function followCursor(event) {
+        expt.style.transform = `
+            translate3d(${event.clientX}px, ${event.clientY - 10}px, 0)
+            translate(-50%, -100%)
+        `;
+    }
+
+    exp.addEventListener('pointerenter', followCursor);
+    exp.addEventListener('pointermove', followCursor);
+}

@@ -1,25 +1,3 @@
-function updateMultiplier(selector, property) {
-    const element = document.querySelector(selector);
-
-    if (!element || !element.offsetWidth) return;
-
-    const multiplier =
-        (document.documentElement.clientWidth - 20)
-        / element.offsetWidth;
-
-    document.documentElement.style.setProperty(
-        property, multiplier
-    );
-}
-function updateAllMultipliers() {
-    updateMultiplier('.hero p', '--p-multiplier');
-    updateMultiplier('.about h2', '--h2-multiplier');
-}
-
-updateAllMultipliers();
-
-window.addEventListener('resize', updateAllMultipliers);
-
 const root = document.documentElement;
 const themeSection = document.querySelector('.about');
 

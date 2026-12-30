@@ -81,17 +81,3 @@ cards.forEach(card => {
         baseRect = null;
     });
 });
-for (let i = 1; i <= 6; i++) {
-    const exp = document.querySelector(`.exp${i}`);
-    const expt = document.querySelector(`.expt${i}`);
-
-    if (!exp || !expt) continue;
-
-    function followCursor(event) {
-        expt.style.left = `${event.clientX}px`;
-        expt.style.top = `${event.clientY - 10}px`;
-    }
-
-    exp.addEventListener('pointerenter', followCursor);
-    exp.addEventListener('pointermove', followCursor);
-}

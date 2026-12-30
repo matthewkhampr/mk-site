@@ -377,6 +377,7 @@ header {
         };
         .exp1, .exp2, .exp3, .exp4, .exp5, .exp6 {
             color: var(--text-color);
+            transition: filter 0.2s ease;
         }
     }
     
@@ -402,7 +403,7 @@ header {
 }
 .expt1, .expt2, .expt3, .expt4, .expt5, .expt6 {
     position: fixed;
-    top: 55%;
+    top: 57%;
     left: 25%;
 
     transform: translate(-50%, -100%);
@@ -430,26 +431,50 @@ header {
     border: 1px solid var(--target-color);
     border-radius: 20px;
 }
+.expt5{
+    top: 65%
+}
+ .expt6 {
+    top: 67% /* SIX SEVEN */
+ }
+.cards:has(.exp1:hover) .exp1 {
+    filter: brightness(0.6);
+}
 .cards:has(.exp1:hover) .expt1 {
             visibility: visible;
             opacity: 1;
         }
+        .cards:has(.exp2:hover) .exp2 {
+    filter: brightness(0.6);
+}
 .cards:has(.exp2:hover) .expt2 {
             visibility: visible;
             opacity: 1;
         }
+        .cards:has(.exp3:hover) .exp3 {
+    filter: brightness(0.6);
+}
 .cards:has(.exp3:hover) .expt3 {
             visibility: visible;
             opacity: 1;
         }
+        .cards:has(.exp4:hover) .exp4 {
+    filter: brightness(0.6);
+}
 .cards:has(.exp4:hover) .expt4 {
             visibility: visible;
             opacity: 1;
         }
+        .cards:has(.exp5:hover) .exp5 {
+    filter: brightness(0.6);
+}
 .cards:has(.exp5:hover) .expt5 {
             visibility: visible;
             opacity: 1;
         }
+        .cards:has(.exp6:hover) .exp6 {
+    filter: brightness(0.6);
+}
 .cards:has(.exp6:hover) .expt6 {
             visibility: visible;
             opacity: 1;
@@ -464,15 +489,4 @@ header {
         grid-template-rows: auto auto;
     }
     
-}
-@media (max-width: 768px) and (hover: none) and (pointer: coarse) {
-    .container, header {
-        display:none;
-        visibility: hidden;
-    }
-    .error {
-        visibility: visible;
-        font-size: 18px;
-        color: black;
-    }
 }
